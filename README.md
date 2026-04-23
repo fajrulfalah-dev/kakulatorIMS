@@ -4,12 +4,12 @@
 aplikasi sederhana untuk menghitung angsuran mobil Avanza dengan harga Rp 240 juta, down payment 20%, tenor 18 bulan.
 
 **Fitur Aplikasi:**
-- ✅ Form input dinamis (harga, DP%, tenor)
-- ✅ Perhitungan otomatis suku bunga berdasarkan tenor
-- ✅ Menampilkan rincian lengkap (OTR, DP, pokok, bunga, total)
-- ✅ Jadwal angsuran 18 bulan
-- ✅ Format currency Indonesia (Rp)
-- ✅ Responsive design (desktop & mobile)
+- Form input dinamis (harga, DP%, tenor)
+- Perhitungan otomatis suku bunga berdasarkan tenor
+- Menampilkan rincian lengkap (OTR, DP, pokok, bunga, total)
+- Jadwal angsuran 18 bulan
+- Format currency Indonesia (Rp)
+- Responsive design (desktop & mobile)
 
 **Hasil Perhitungan:**
 ```
