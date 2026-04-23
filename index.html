@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Angsuran - IMS Finance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Kalkulator Angsuran Mobil</h1>
+            <p>IMS Finance - Soal Developer</p>
+        </div>
+
+        <div class="content">
+            <form id="calculatorForm" onsubmit="handleSubmit(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="clientName">Nama Klien</label>
+                        <input type="text" id="clientName" value="SUGUS" placeholder="Masukkan nama klien" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contractNo">Nomor Kontrak</label>
+                        <input type="text" id="contractNo" value="AGR00001" placeholder="Masukkan nomor kontrak" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="carType">Jenis Mobil</label>
+                        <input type="text" id="carType" value="Avanza" placeholder="Masukkan jenis mobil" required>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="otr">Harga OTR (Rp)</label>
+                        <input type="number" id="otr" value="240000000" placeholder="Masukkan harga mobil" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dpPercent">Down Payment (%)</label>
+                        <input type="number" id="dpPercent" value="20" placeholder="Masukkan persentase DP" min="0" max="100" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tenor">Tenor (Bulan)</label>
+                        <input type="number" id="tenor" value="18" placeholder="Masukkan tenor dalam bulan" min="1" max="120" required>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn-primary">Hitung Angsuran</button>
+                    <button type="reset" class="btn-secondary">Reset</button>
+                </div>
+            </form>
+
+            <div id="errorBox" class="error-box hidden"></div>
+
+            <div id="results" class="results">
+                <div class="result-section">
+                    <div class="result-title">Ringkasan Data</div>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <div class="result-label">Kontrak No</div>
+                            <div class="result-value" id="summaryContractNo">-</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Nama Klien</div>
+                            <div class="result-value" id="summaryClientName">-</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Jenis Mobil</div>
+                            <div class="result-value" id="summaryCarType">-</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Harga OTR</div>
+                            <div class="result-value" id="summaryOTR">-</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Down Payment</div>
+                            <div class="result-value" id="summaryDP">-</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Pokok Pinjaman</div>
+                            <div class="result-value" id="summaryPokok">-</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Tenor</div>
+                            <div class="result-value" id="summaryTenor">-</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Suku Bunga</div>
+                            <div class="result-value" id="summaryBunga">-</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Total Bunga</div>
+                            <div class="result-value" id="summaryTotalBunga">-</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Total Pembayaran</div>
+                            <div class="result-value" id="summaryTotalBayar">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-highlight">
+                    <div class="label">Angsuran Per Bulan</div>
+                    <div class="value" id="mainResult">Rp 0</div>
+                </div>
+
+                <div class="calculation-steps">
+                    <h3>Langkah Perhitungan</h3>
+                    <ol id="calculationSteps"></ol>
+                </div>
+
+                <div class="result-section">
+                    <div class="result-title">Jadwal Angsuran</div>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Angsuran Ke</th>
+                                    <th>Angsuran Per Bulan</th>
+                                    <th>Tanggal Jatuh Tempo</th>
+                                </tr>
+                            </thead>
+                            <tbody id="scheduleTable">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
